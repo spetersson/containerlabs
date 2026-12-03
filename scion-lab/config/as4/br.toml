@@ -1,0 +1,6 @@
+[general]
+id = "br"
+config_dir = "/etc/scion"
+
+[log.console]
+level = "info"

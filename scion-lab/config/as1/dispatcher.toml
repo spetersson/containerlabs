@@ -1,0 +1,10 @@
+[dispatcher]
+id = "dispatcher"
+
+# Answers SCMP (e.g. scion ping) for end hosts in this AS.
+[dispatcher.service_addresses]
+"1-ff00:0:1,CS" = "127.0.0.1:31000"
+"1-ff00:0:1,DS" = "127.0.0.1:31000"
+
+[log.console]
+level = "info"

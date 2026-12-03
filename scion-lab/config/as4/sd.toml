@@ -1,0 +1,15 @@
+[general]
+id = "sd"
+config_dir = "/etc/scion"
+
+[log.console]
+level = "info"
+
+[sd]
+address = "127.0.0.1:30255"
+
+[path_db]
+connection = "/tmp/sd.path.db"
+
+[trust_db]
+connection = "/tmp/sd.trust.db"

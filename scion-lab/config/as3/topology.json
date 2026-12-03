@@ -1,0 +1,40 @@
+{
+  "isd_as": "1-ff00:0:3",
+  "mtu": 1472,
+  "dispatched_ports": "31000-32767",
+  "control_service": {
+    "cs": {
+      "addr": "127.0.0.1:31000"
+    }
+  },
+  "discovery_service": {
+    "cs": {
+      "addr": "127.0.0.1:31000"
+    }
+  },
+  "border_routers": {
+    "br": {
+      "internal_addr": "127.0.0.1:31002",
+      "interfaces": {
+        "1": {
+          "isd_as": "1-ff00:0:2",
+          "link_to": "parent",
+          "mtu": 1472,
+          "underlay": {
+            "local": "10.0.23.3:50000",
+            "remote": "10.0.23.2:50000"
+          }
+        },
+        "2": {
+          "isd_as": "1-ff00:0:4",
+          "link_to": "child",
+          "mtu": 1472,
+          "underlay": {
+            "local": "10.0.34.3:50000",
+            "remote": "10.0.34.4:50000"
+          }
+        }
+      }
+    }
+  }
+}

@@ -26,3 +26,11 @@ for c in "${COMPONENTS[@]}"; do
     -t "scion-${c}:${SCION_VERSION}" \
     .
 done
+
+echo "==> Building scion:${SCION_VERSION} (all services for one AS)"
+docker build \
+  --build-arg SCION_VERSION="${SCION_VERSION}" \
+  --build-arg SCION_ARCH="${SCION_ARCH}" \
+  -f Dockerfile.scion \
+  -t "scion:${SCION_VERSION}" \
+  .
