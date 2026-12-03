@@ -1,0 +1,20 @@
+FROM debian:trixie-slim
+
+ARG SCION_VERSION
+ARG SCION_ARCH
+
+# scion-tools depends on scion-daemon and scion-dispatcher,
+# so those debs are installed in every image.
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl iproute2 \
+ && curl -fsSL https://github.com/scionproto/scion/releases/download/v${SCION_VERSION}/scion_${SCION_VERSION}_deb_${SCION_ARCH}.tar.gz \
+    | tar xz -C /tmp \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y \
+      /tmp/scion-router_${SCION_VERSION}_${SCION_ARCH}.deb \
+      /tmp/scion-dispatcher_${SCION_VERSION}_${SCION_ARCH}.deb \
+      /tmp/scion-daemon_${SCION_VERSION}_${SCION_ARCH}.deb \
+      /tmp/scion-tools_${SCION_VERSION}_${SCION_ARCH}.deb \
+ && rm -f /tmp/*.deb \
+ && rm -rf /var/lib/apt/lists/*
+
+ENTRYPOINT ["scion-router", "--config", "/etc/scion/br.toml"]
