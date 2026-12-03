@@ -10,8 +10,6 @@ The lab shows how core ASes start beaconing, how path segments are registered,
 and how an end host combines an up segment and a core segment into a path
 across several ASes.
 
-The design and the reasoning behind it are in [PLAN.md](PLAN.md).
-
 ## Topology
 
 ```
@@ -65,7 +63,7 @@ samples/              the sample configs printed by the SCION 0.15.2 binaries
 
 ## Prerequisites
 
-- containerlab
+- [containerlab](https://containerlab.dev/)
 - Docker. The commands below use `sudo`. You can drop it if your user is in
   the `docker` group.
 - The SCION images, built from the root of the repo. This lab uses
