@@ -1,0 +1,45 @@
+---
+# SCION lab: 4 ASes in a chain (not meshed)
+#
+# Each node is one AS and runs the router, control service and daemon
+# (image scion:0.15.2, built with docker/scion/build.sh).
+# Run ./gen-crypto.sh before deploying.
+name: scion-lab
+topology:
+  defaults:
+    kind: linux
+    image: scion:0.15.2
+  nodes:
+    # AS 1-ff00:0:1 (core)
+    scion-1:
+      binds:
+        - config/as1:/etc/scion
+      exec:
+        - ip addr add 10.0.12.1/24 dev eth1
+    # AS 1-ff00:0:2 (core)
+    scion-2:
+      binds:
+        - config/as2:/etc/scion
+      exec:
+        - ip addr add 10.0.12.2/24 dev eth1
+        - ip addr add 10.0.23.2/24 dev eth2
+    # AS 1-ff00:0:3
+    scion-3:
+      binds:
+        - config/as3:/etc/scion
+      exec:
+        - ip addr add 10.0.23.3/24 dev eth1
+        - ip addr add 10.0.34.3/24 dev eth2
+    # AS 1-ff00:0:4
+    scion-4:
+      binds:
+        - config/as4:/etc/scion
+      exec:
+        - ip addr add 10.0.34.4/24 dev eth1
+  links:
+    # scion-1 <--> scion-2
+    - endpoints: ["scion-1:eth1", "scion-2:eth1"]
+    # scion-2 <--> scion-3
+    - endpoints: ["scion-2:eth2", "scion-3:eth1"]
+    # scion-3 <--> scion-4
+    - endpoints: ["scion-3:eth2", "scion-4:eth1"]

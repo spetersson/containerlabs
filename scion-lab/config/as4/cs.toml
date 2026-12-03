@@ -1,0 +1,15 @@
+[general]
+id = "cs"
+config_dir = "/etc/scion"
+
+[log.console]
+level = "info"
+
+[beacon_db]
+connection = "/tmp/cs.beacon.db"
+
+[path_db]
+connection = "/tmp/cs.path.db"
+
+[trust_db]
+connection = "/tmp/cs.trust.db"

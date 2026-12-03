@@ -1,0 +1,210 @@
+
+[general]
+    # The ID of the service. (required)
+    id = "cs-1"
+
+    # Directory for loading AS information, certs, keys, path policy, topology.
+    config_dir = "/etc/scion"
+
+[features]
+    # Feature flags are various boolean properties as defined in go/lib/env/features.go
+
+[log]
+    [log.console]
+        # Console logging level (debug|info|error) (default info)
+        level = "info"
+
+        # Log a stacktrace for all messages at or above the given level. If the value
+        # is 'none', no stacktrace is included. (debug|info|error|none) (default none)
+        stacktrace_level = "none"
+
+        # Logging format (human|json) (default human)
+        format = "human"
+
+        # Disable annotating logs with the calling function's file name and line number.
+        # (default false)
+        disable_caller = false
+
+[metrics]
+    # The address to export prometheus metrics on (host:port or ip:port or :port).
+    # The prometheus metrics can be found under /metrics, furthermore pprof
+    # endpoints are exposed see (https://golang.org/pkg/net/http/pprof/).
+    # If not set, metrics are not exported. (default "")
+    prometheus = ""
+
+[rpc]
+    # client_protocol specifies which rpc protocols should be attempted by clients.
+    # (grpc or connect or all).
+    client_protocol = "all"
+    # server_protocol specifies which rpc protocols should be supported by the control service.
+    server_protocol = "all"
+
+[api]
+    # The address to expose the API on (host:port or ip:port).
+    # If not set, the API is not exposed.
+    addr = ""
+
+[tracing]
+    # Enable the tracing. (default false)
+    enabled = false
+    # Enable debug mode. (default false)
+    debug = false
+    # Address of the local agent that handles the reported traces.
+    # (default: localhost:6831)
+    agent = "localhost:6831"
+
+[beacon_db]
+    # Connection for the database.
+    connection = "/share/cache/cs-1.beacon.db"
+
+    # The maximum number of open read connections to the database. In case of 0,
+    # the limit is not set and uses a sane default. (default 0)
+    max_open_read_conns = 0
+
+    # The maximum number of idle read connections to the database. In case of 0,
+    # the limit is not set and uses a sane default. (default 0)
+    max_idle_read_conns = 0
+
+[trust_db]
+    # Connection for the database.
+    connection = "/share/data/cs-1.trust.db"
+
+    # The maximum number of open read connections to the database. In case of 0,
+    # the limit is not set and uses a sane default. (default 0)
+    max_open_read_conns = 0
+
+    # The maximum number of idle read connections to the database. In case of 0,
+    # the limit is not set and uses a sane default. (default 0)
+    max_idle_read_conns = 0
+
+[path_db]
+    # Connection for the database.
+    connection = "/share/cache/cs-1.path.db"
+
+    # The maximum number of open read connections to the database. In case of 0,
+    # the limit is not set and uses a sane default. (default 0)
+    max_open_read_conns = 0
+
+    # The maximum number of idle read connections to the database. In case of 0,
+    # the limit is not set and uses a sane default. (default 0)
+    max_idle_read_conns = 0
+
+[beaconing]
+    # The interval between originating beacons. (default 5s)
+    origination_interval = "5s"
+
+    # The interval between propagating beacons. (default 5s)
+    propagation_interval = "5s"
+
+    # The interval between registering beacons. (default 5s)
+    registration_interval = "5s"
+
+    # Add EPIC authenticators to the beacons. (default false)
+    epic = false
+
+    [beaconing.policies]
+        # Output a sample policy file by providing the -help-policy flag.
+
+        # The file path for the propagation policy. In case of the empty string,
+        # the default policy is used. (default "")
+        propagation = ""
+
+        # The file path for the core registration policy. In case of the empty string,
+        # the default policy is used. In a non-core beacon server, this field is ignored.
+        # (default "")
+        core_registration = ""
+
+        # The file path for the up registration policy. In case of the empty string,
+        # the default policy is used. In a core beacon server, this field is ignored.
+        # (default "")
+        up_registration = ""
+
+        # The file path for the down registration policy. In case of the empty string,
+        # the default policy is used. In a core beacon server, this field is ignored.
+        # (default "")
+        down_registration = ""
+
+[path]
+    # The time after which segments for a destination are refetched. (default 5m)
+    query_interval = "5m"
+    # The path to the hidden paths configuration file. If the path is empty, hidden
+    # paths functionality is not enabled. If the path starts with http:// or
+    # https:// the configuration is fetched from the given URL. (default: "")
+    hidden_paths_cfg = ""
+
+[ca]
+    # The maximum validity time of a renewed AS certificate the control server
+    # creates in a CA AS. The remaining validity of the locally available CA
+    # certificate must be larger than the here configured value at every given point
+    # in time. (i.e., ca.not_after - current_time >= max_as_validity) If that is not
+    # the case, certificate renewal is not possible until a new CA certificate is
+    # loaded that satisfies the condition. (default 3d)
+    max_as_validity = "3d"
+
+    # The mode the CA handler of this control service operates in.
+    #
+    # - disabled:   In this mode, control AS is not a CA.
+    # - in-process: In this mode, the certificates are renewed in the control
+    #               service process. This means it needs access to the CA private
+    #               key and a currently active CA certificate.
+    #
+    # - delegating: In this mode, the certificate renewal is delegated to the CA
+    #               service via an API call. This means the service needs to be
+    #               configured with the CA service address and the secrets to
+    #               authenticate itself. Note that legacy requests will always
+    #               be handled in-process, even if delegating mode is selected.
+    #
+    # (default disabled)
+    mode = "in-process"
+
+    [ca.service]
+        # The path to the PEM-encoded shared secret that is used to create JWT tokens.
+        shared_secret = ""
+        # The address of the CA Service that handles the delegated certificate renewal requests.
+        addr = ""
+        # The validity period of self-generated JWT authorization tokens. The format
+        # is a Go duration. If not set, the application default in this sample is used instead.
+        lifetime = "10m"
+        # The client identification string that should be used in self-generated JWT
+        # authorization tokens. If not set, the SCION ID is used instead.
+        client_id = ""
+
+[trustengine]
+    [trustengine.cache]
+        # Disable caching.
+        disable = false
+
+        # Maximum cache expiration.
+        expiration = "1m"
+
+[drkey]
+    # Number of distinct Level1Keys to be prefetched.
+    prefetch_entries = 10000
+
+    [drkey.level1_db]
+        # Connection for the database.
+        connection = "/share/cache/cs-1.drkey_level1.db"
+
+        # The maximum number of open read connections to the database. In case of 0,
+        # the limit is not set and uses a sane default. (default 0)
+        max_open_read_conns = 0
+
+        # The maximum number of idle read connections to the database. In case of 0,
+        # the limit is not set and uses a sane default. (default 0)
+        max_idle_read_conns = 0
+
+    [drkey.secret_value_db]
+        # Connection for the database.
+        connection = "/share/cache/cs-1.drkey_secret_value.db"
+
+        # The maximum number of open read connections to the database. In case of 0,
+        # the limit is not set and uses a sane default. (default 0)
+        max_open_read_conns = 0
+
+        # The maximum number of idle read connections to the database. In case of 0,
+        # the limit is not set and uses a sane default. (default 0)
+        max_idle_read_conns = 0
+
+    [drkey.delegation]
+        # The list of hosts authorized to get a SV per protocol.
+        scmp = [ "127.0.0.1", "127.0.0.2"]
